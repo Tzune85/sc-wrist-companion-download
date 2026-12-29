@@ -1,5 +1,7 @@
 # SC Wrist Companion
 
+[![Latest release](https://img.shields.io/github/v/release/Tzune85/sc-wrist-companion-download?label=Windows%20x64)](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest)
+
 [Italiano](#italiano) · [English](#english) · [Windows releases](https://github.com/Tzune85/sc-wrist-companion-download/releases) · [Support](https://github.com/Tzune85/sc-wrist-companion-download/issues)
 
 ## Italiano
@@ -8,21 +10,21 @@ SC Wrist Companion porta la telemetria di Star Citizen al polso. Leggi la bussol
 
 ### Disponibilità
 
-**[Scarica SC Wrist Companion v0.7.0 per Windows x64](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SCWristCompanion-Setup-v0.7.0.exe)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SHA256SUMS) · [Note della versione](https://github.com/Tzune85/sc-wrist-companion-download/releases/tag/v0.7.0)
+**[Scarica l’installer per Windows x64](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest/download/SHA256SUMS)
 
 Puoi già installare il companion sul PC. Per visualizzare la telemetria al polso serve anche l’app Wear OS. La pubblicazione su Google Play è in preparazione.
 
 ### Installazione su Windows
 
-1. Scarica l’installer e `SHA256SUMS` nella stessa cartella.
+1. Apri l’[ultima release](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest) e scarica dagli allegati (**Assets**) il file `.exe` e `SHA256SUMS` nella stessa cartella.
 2. Apri PowerShell in quella cartella ed esegui il comando seguente.
 
    ```powershell
-   (Get-FileHash -Algorithm SHA256 .\SCWristCompanion-Setup-v0.7.0.exe).Hash
+   Get-FileHash -Path .\SCWristCompanion-Setup-*.exe -Algorithm SHA256 | Format-List Path, Hash
    ```
 
-3. Confronta il risultato con il codice accanto al nome dell’installer in `SHA256SUMS`. Puoi ignorare la differenza tra maiuscole e minuscole. Se i codici coincidono, avvia `SCWristCompanion-Setup-v0.7.0.exe` e segui la procedura.
-4. Dal menu Start apri **SC Wrist Companion**. Nella v0.7.0 i comandi sul PC e sull’orologio sono in inglese.
+3. Cerca in `SHA256SUMS` il nome del file che hai scaricato. Se il codice accanto al nome coincide con `Hash`, avvia l’installer e segui le istruzioni. Maiuscole e minuscole sono equivalenti.
+4. Dal menu Start apri **SC Wrist Companion**. La guida riporta i nomi dei comandi in inglese.
 
 ### Prima di iniziare
 
@@ -65,21 +67,21 @@ SC Wrist Companion brings Star Citizen telemetry to your wrist. Check your headi
 
 ### Availability
 
-**[Download SC Wrist Companion v0.7.0 for Windows x64](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SCWristCompanion-Setup-v0.7.0.exe)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SHA256SUMS) · [Release notes](https://github.com/Tzune85/sc-wrist-companion-download/releases/tag/v0.7.0)
+**[Download the Windows x64 installer](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest/download/SHA256SUMS)
 
 You can install the Windows companion now. To see telemetry on your wrist, you’ll also need the Wear OS app. We’re preparing the Google Play release.
 
 ### Windows installation
 
-1. Download the installer and `SHA256SUMS` to the same folder.
+1. Open the [latest release](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest) and download the `.exe` installer and `SHA256SUMS` from **Assets** to the same folder.
 2. Open PowerShell in that folder and run the following command.
 
    ```powershell
-   (Get-FileHash -Algorithm SHA256 .\SCWristCompanion-Setup-v0.7.0.exe).Hash
+   Get-FileHash -Path .\SCWristCompanion-Setup-*.exe -Algorithm SHA256 | Format-List Path, Hash
    ```
 
-3. Compare the result with the hash next to the installer name in `SHA256SUMS`. Letter case doesn’t matter. If the hashes match, run `SCWristCompanion-Setup-v0.7.0.exe` and follow the prompts.
-4. Open **SC Wrist Companion** from the Start menu. Version 0.7.0 uses English on both the PC and the watch.
+3. Find the downloaded file’s name in `SHA256SUMS`. If the code next to it matches `Hash`, run the installer and follow the prompts. Letter case doesn’t matter.
+4. Open **SC Wrist Companion** from the Start menu.
 
 ### Before you start
 
