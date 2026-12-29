@@ -8,12 +8,21 @@ SC Wrist Companion porta la telemetria di Star Citizen al polso. Leggi la bussol
 
 ### Disponibilità
 
-La distribuzione pubblica gratuita è in preparazione. Qui troverai l’installer Windows e le note di ogni versione. Aggiungeremo il link a Google Play quando la scheda dell’app sarà disponibile.
+**[Scarica SC Wrist Companion v0.7.0 per Windows x64](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SCWristCompanion-Setup-v0.7.0.exe)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SHA256SUMS) · [Note della versione](https://github.com/Tzune85/sc-wrist-companion-download/releases/tag/v0.7.0)
 
-| Componente | Dove scaricarlo |
-| --- | --- |
-| PC Windows x64 | [Release su GitHub](https://github.com/Tzune85/sc-wrist-companion-download/releases) · Primo installer in preparazione |
-| Orologio Wear OS | Google Play · In preparazione |
+Puoi già installare il companion sul PC. Per visualizzare la telemetria al polso serve anche l’app Wear OS. La pubblicazione su Google Play è in preparazione.
+
+### Installazione su Windows
+
+1. Scarica l’installer e `SHA256SUMS` nella stessa cartella.
+2. Apri PowerShell in quella cartella ed esegui il comando seguente.
+
+   ```powershell
+   (Get-FileHash -Algorithm SHA256 .\SCWristCompanion-Setup-v0.7.0.exe).Hash
+   ```
+
+3. Confronta il risultato con il codice accanto al nome dell’installer in `SHA256SUMS`. Puoi ignorare la differenza tra maiuscole e minuscole. Se i codici coincidono, avvia `SCWristCompanion-Setup-v0.7.0.exe` e segui la procedura.
+4. Dal menu Start apri **SC Wrist Companion**. Nella v0.7.0 i comandi sul PC e sull’orologio sono in inglese.
 
 ### Prima di iniziare
 
@@ -21,28 +30,26 @@ La distribuzione pubblica gratuita è in preparazione. Qui troverai l’installe
 - Collega il PC e l’orologio alla stessa rete domestica. Il PC può usare Ethernet. Attiva il Wi-Fi sull’orologio.
 - Le prove al polso sono state eseguite su **OnePlus Watch 2R**. Per altri modelli verifica la compatibilità su Google Play quando l’app sarà disponibile.
 
-### Installazione e abbinamento
+### Abbinamento con Wear OS
 
-Quando entrambi i componenti saranno disponibili, segui questi passaggi.
-
-1. Installa **SC Wrist Companion** sul Watch da Google Play. Sul PC scarica l’installer dagli allegati della release e avvialo.
+1. Quando l’app sarà disponibile su Google Play, installa **SC Wrist Companion** sull’orologio.
 2. Nelle opzioni di Star Citizen apri **Comms, FOIP, VR & Head Tracking**. Attiva **Game Telemetry**, imposta **Local Services Access** su **Local Only** e lascia disattivato **Game Telemetry Actions**.
-3. Copia la **Game Telemetry Passphrase**. Sul PC apri **Configura telemetria**, salvala e premi **Avvia bridge**. Il bridge collega il gioco all’orologio.
-4. Sul PC premi **Abbina smartwatch**. Sul Watch tocca **Abbina al PC → Cerca PC**, scegli il computer e inserisci il codice di sei cifre entro tre minuti.
-5. Sul Watch tocca **Avvia bridge** e consenti le notifiche. Per provare il collegamento anche a gioco chiuso, con il Watch **CONNESSO** premi **Invia avviso di prova** sul PC. Sul Watch compare **TEST AVVISO**. La vibrazione segue le impostazioni di Wear OS e Non disturbare.
+3. Copia la **Game Telemetry Passphrase**. Sul PC apri **Settings**, incolla la passphrase, premi **Save** e poi **Start Bridge**. Il bridge collega il gioco all’orologio.
+4. Sul PC premi **Pair Watch**. Sul Watch tocca **Pair with PC → Find PC**, scegli il computer e inserisci il codice di sei cifre entro tre minuti.
+5. Sul Watch tocca **Start Bridge** e consenti le notifiche. Puoi provare il collegamento anche a gioco chiuso. Quando sul PC compare **CONNECTED**, premi **Send Test Alert**. Sul Watch compare **TEST ALERT**. La vibrazione segue le impostazioni di Wear OS e Non disturbare.
 
 ### Durante il gioco
 
-Alle sessioni successive avvia il bridge sul PC e sul Watch. Scorri tra le schermate dell’app o attiva **HUD auto** nelle impostazioni per cambiare vista in base alla situazione. Per disconnettere solo l’orologio, tocca la barra di stato e scegli **Ferma bridge**.
+Alle sessioni successive avvia il bridge sul PC e sul Watch. Scorri tra le schermate dell’app o attiva **Auto HUD** nelle impostazioni per cambiare vista in base alla situazione. Per disconnettere solo l’orologio, tocca la barra di stato e scegli **Stop Bridge**.
 
 - **OFFLINE** nel menu o durante il caricamento può essere normale. Se il Watch non trova il PC, controlla Wi-Fi, isolamento dei dispositivi sul router e firewall Windows sulla rete privata (TCP 9443 e UDP 5353).
-- **N/D** indica un dato mancante. **DATI NON AGGIORNATI** indica che gli aggiornamenti sono in ritardo. Se il Watch è connesso ma mancano i dati, entra in gioco e verifica **Game Telemetry** e la passphrase salvata.
+- **N/A** indica un dato mancante. **STALE** indica che gli aggiornamenti sono in ritardo. Se il Watch è connesso ma mancano i dati, entra in gioco e verifica **Game Telemetry** e la passphrase salvata.
 
 ### Aggiornamenti e dati locali
 
-Aggiorna il Watch da Google Play e il PC dagli allegati della release. Controlla nelle note quali versioni funzionano insieme. Per verificare l’installer, confronta il suo hash SHA-256 con la voce corrispondente in `SHA256SUMS`. Se usavi una versione di prova, potrebbe essere necessario ripetere l’abbinamento.
+Aggiorna il Watch da Google Play e il PC dagli allegati della release. Controlla nelle note quali versioni funzionano insieme. Se usavi una versione di prova, potrebbe essere necessario ripetere l’abbinamento.
 
-Il companion accede alla telemetria in sola lettura e la invia direttamente al Watch abbinato sulla rete locale. Per rimuovere i dati, revoca l’abbinamento in **Gestisci dispositivi → Revoca** e cancella i dati dell’app sul Watch. Sul PC chiudi il companion ed elimina `SCWristCompanion/CIG/LIVE` da **Gestione credenziali → Credenziali Windows → Credenziali generiche**. Per azzerare anche identità, abbinamenti e preferenze del PC, elimina la cartella `%AppData%\SCWristCompanion`. Dovrai riabbinare tutti gli orologi.
+Il companion accede alla telemetria in sola lettura e la invia direttamente al Watch abbinato sulla rete locale. Per rimuovere i dati, revoca l’abbinamento in **Manage Devices → Revoke** e cancella i dati dell’app sul Watch. Sul PC chiudi il companion ed elimina `SCWristCompanion/CIG/LIVE` da **Gestione credenziali → Credenziali Windows → Credenziali generiche**. Per azzerare anche identità, abbinamenti e preferenze del PC, elimina la cartella `%AppData%\SCWristCompanion`. Dovrai riabbinare tutti gli orologi.
 
 ### Assistenza
 
@@ -58,12 +65,21 @@ SC Wrist Companion brings Star Citizen telemetry to your wrist. Check your headi
 
 ### Availability
 
-We’re preparing the first free public release. This repository will host the Windows installer and release notes. We’ll add the Google Play link when the app listing is available.
+**[Download SC Wrist Companion v0.7.0 for Windows x64](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SCWristCompanion-Setup-v0.7.0.exe)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/download/v0.7.0/SHA256SUMS) · [Release notes](https://github.com/Tzune85/sc-wrist-companion-download/releases/tag/v0.7.0)
 
-| Component | Where to get it |
-| --- | --- |
-| Windows x64 PC | [GitHub Releases](https://github.com/Tzune85/sc-wrist-companion-download/releases) · First installer in preparation |
-| Wear OS watch | Google Play · In preparation |
+You can install the Windows companion now. To see telemetry on your wrist, you’ll also need the Wear OS app. We’re preparing the Google Play release.
+
+### Windows installation
+
+1. Download the installer and `SHA256SUMS` to the same folder.
+2. Open PowerShell in that folder and run the following command.
+
+   ```powershell
+   (Get-FileHash -Algorithm SHA256 .\SCWristCompanion-Setup-v0.7.0.exe).Hash
+   ```
+
+3. Compare the result with the hash next to the installer name in `SHA256SUMS`. Letter case doesn’t matter. If the hashes match, run `SCWristCompanion-Setup-v0.7.0.exe` and follow the prompts.
+4. Open **SC Wrist Companion** from the Start menu. Version 0.7.0 uses English on both the PC and the watch.
 
 ### Before you start
 
@@ -71,15 +87,13 @@ We’re preparing the first free public release. This repository will host the W
 - Connect the PC and watch to the same home network. The PC can use Ethernet. Enable Wi-Fi on the watch.
 - We tested the app on a **OnePlus Watch 2R**. For other models, check compatibility on Google Play once the app is available.
 
-### Installation and pairing
+### Pairing with Wear OS
 
-Once both components are available, follow these steps.
-
-1. Install **SC Wrist Companion** on the watch from Google Play. On the PC, download and run the installer from the release assets.
+1. Once the app is available on Google Play, install **SC Wrist Companion** on the watch.
 2. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Enable **Game Telemetry**, set **Local Services Access** to **Local Only** and leave **Game Telemetry Actions** off.
-3. Copy the **Game Telemetry Passphrase**. In the Windows companion, open **Telemetry Setup**, save the passphrase and select **Start Bridge**. The bridge connects the game to your watch.
+3. Copy the **Game Telemetry Passphrase**. In the Windows companion, open **Settings**, paste the passphrase, select **Save** and then **Start Bridge**. The bridge connects the game to your watch.
 4. Select **Pair Watch** on the PC. On the watch, tap **Pair with PC → Find PC**, select your computer and enter the six-digit code within three minutes.
-5. Tap **Start Bridge** on the watch and allow notifications. You can test the connection with the game closed. Once the watch shows **ONLINE**, select **Send Test Alert** on the PC. The watch displays **TEST ALERT**. Vibration follows your Wear OS and Do Not Disturb settings.
+5. Tap **Start Bridge** on the watch and allow notifications. You can test the connection with the game closed. Once the PC shows **CONNECTED**, select **Send Test Alert** on the PC. The watch displays **TEST ALERT**. Vibration follows your Wear OS and Do Not Disturb settings.
 
 ### Playing a session
 
@@ -90,7 +104,7 @@ Next time, start the bridge on the PC and watch. Swipe between dashboards in the
 
 ### Updates and local data
 
-Update the watch through Google Play and the PC from the release assets. Check the release notes for compatible versions. To verify the installer, compare its SHA-256 hash with the matching entry in `SHA256SUMS`. If you used a test build, you may need to pair again.
+Update the watch through Google Play and the PC from the release assets. Check the release notes for compatible versions. If you used a test build, you may need to pair again.
 
 The companion uses read-only access to game telemetry and sends it directly to the paired watch over your local network. To remove your data, revoke pairing in **Manage Devices → Revoke** and clear the app’s storage on the watch. On the PC, exit the companion and remove `SCWristCompanion/CIG/LIVE` from **Credential Manager → Windows Credentials → Generic Credentials**. To reset the PC identity, pairings and preferences, delete the `%AppData%\SCWristCompanion` folder. You’ll need to pair every watch again.
 
