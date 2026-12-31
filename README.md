@@ -12,7 +12,17 @@ SC Wrist Companion porta la telemetria di Star Citizen al polso. Leggi la bussol
 
 **[Scarica l’installer per Windows x64](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest/download/SHA256SUMS)
 
-Puoi già installare il companion sul PC. Per visualizzare la telemetria al polso serve anche l’app Wear OS. La pubblicazione su Google Play è in preparazione.
+Per vedere i dati al polso serve anche l’app Wear OS, attualmente in **test chiuso su Google Play**. Se hai ricevuto un invito, aderisci al test con l’account Google abilitato e installa l’app sull’orologio.
+
+### Licenza e privacy
+
+SC Wrist Companion è un progetto gratuito, indipendente e non ufficiale. Roberts Space Industries e Cloud Imperium Games non lo approvano né forniscono assistenza.
+
+La [licenza per uso personale gratuito](LICENSE) copre le parti originali delle due app. Il codice sorgente resta privato. I materiali dell’SDK Star Citizen e gli altri componenti di terzi conservano le proprie licenze. Gli [avvisi di terze parti per Windows](THIRD-PARTY-NOTICES.txt) includono la licenza dell’SDK e le modifiche apportate. Dopo l’installazione della 0.8.1 trovi `THIRD-PARTY-NOTICES.txt` nella cartella del programma. La licenza del progetto è disponibile qui prima del download.
+
+Per assistenza e richieste sulla privacy scrivi a [support@tzune.dev](mailto:support@tzune.dev).
+
+Il companion legge la telemetria di Star Citizen in sola lettura e la invia sulla rete locale al Watch abbinato. La passphrase resta sul PC. Se la salvi, Windows la conserva in Gestione credenziali. Versione del gioco e connessione possono causare ritardi o dati mancanti. [Configurazione e limiti](https://tzune.dev/scwristcompanion/it/) · [Informativa privacy e cancellazione dei dati](https://tzune.dev/scwristcompanion/privacy/it/)
 
 ### Installazione su Windows
 
@@ -30,11 +40,11 @@ Puoi già installare il companion sul PC. Per visualizzare la telemetria al pols
 
 - Usa una versione di Star Citizen con **Game Telemetry** disponibile e attiva. Alcune versioni del gioco possono disabilitare il servizio o fornire solo parte dei dati.
 - Collega il PC e l’orologio alla stessa rete domestica. Il PC può usare Ethernet. Attiva il Wi-Fi sull’orologio.
-- Le prove al polso sono state eseguite su **OnePlus Watch 2R**. Per altri modelli verifica la compatibilità su Google Play quando l’app sarà disponibile.
+- Le prove al polso sono state eseguite su **OnePlus Watch 2R**. Per altri modelli verifica la compatibilità su Google Play.
 
 ### Abbinamento con Wear OS
 
-1. Quando l’app sarà disponibile su Google Play, installa **SC Wrist Companion** sull’orologio.
+1. Dal Play Store installa **SC Wrist Companion** sul Watch con l’account che ha aderito al test chiuso.
 2. Nelle opzioni di Star Citizen apri **Comms, FOIP, VR & Head Tracking**. Attiva **Game Telemetry**, imposta **Local Services Access** su **Local Only** e lascia disattivato **Game Telemetry Actions**.
 3. Copia la **Game Telemetry Passphrase**. Sul PC apri **Settings**, incolla la passphrase, premi **Save** e poi **Start Bridge**. Il bridge collega il gioco all’orologio.
 4. Sul PC premi **Pair Watch**. Sul Watch tocca **Pair with PC → Find PC**, scegli il computer e inserisci il codice di sei cifre entro tre minuti.
@@ -57,8 +67,6 @@ Il companion accede alla telemetria in sola lettura e la invia direttamente al W
 
 [Segnala un problema](https://github.com/Tzune85/sc-wrist-companion-download/issues) indicando modello del Watch, versioni delle due app, versione del gioco e passaggi per riprodurlo. Le segnalazioni sono pubbliche. Oscura passphrase, codici di abbinamento e dati personali nelle schermate.
 
-SC Wrist Companion è un progetto indipendente, senza affiliazione con Cloud Imperium Games o Roberts Space Industries.
-
 ---
 
 ## English
@@ -69,7 +77,17 @@ SC Wrist Companion brings Star Citizen telemetry to your wrist. Check your headi
 
 **[Download the Windows x64 installer](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest)** · [SHA256SUMS](https://github.com/Tzune85/sc-wrist-companion-download/releases/latest/download/SHA256SUMS)
 
-You can install the Windows companion now. To see telemetry on your wrist, you’ll also need the Wear OS app. We’re preparing the Google Play release.
+To see telemetry on your wrist, you also need the Wear OS app, currently in **closed testing on Google Play**. If invited, join the test with your approved Google account and install the app on your watch.
+
+### Licence and privacy
+
+SC Wrist Companion is a free, independent, unofficial project. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports it.
+
+The [free personal use licence](LICENSE) covers the original parts of both apps. The source code remains private. The Star Citizen SDK materials and other third-party components retain their own licences. The [Windows third-party notices](THIRD-PARTY-NOTICES.txt) include the SDK licence and a description of the changes. Windows version 0.8.1 installs `THIRD-PARTY-NOTICES.txt` in the application folder. You can read the project licence here before downloading.
+
+For private support and privacy requests, email [support@tzune.dev](mailto:support@tzune.dev).
+
+The companion reads Star Citizen telemetry and sends it over your local network to the paired watch. Your passphrase stays on your PC. If you save it, Windows stores it in Credential Manager. Game builds and connection quality can affect data availability and timing. [Setup and limitations](https://tzune.dev/scwristcompanion/) · [Privacy and data deletion](https://tzune.dev/scwristcompanion/privacy/)
 
 ### Windows installation
 
@@ -87,11 +105,11 @@ You can install the Windows companion now. To see telemetry on your wrist, you�
 
 - Use a Star Citizen build with **Game Telemetry** available and enabled. Some builds may disable the service or provide only some readings.
 - Connect the PC and watch to the same home network. The PC can use Ethernet. Enable Wi-Fi on the watch.
-- We tested the app on a **OnePlus Watch 2R**. For other models, check compatibility on Google Play once the app is available.
+- We tested the app on a **OnePlus Watch 2R**. For other models, check compatibility on Google Play.
 
 ### Pairing with Wear OS
 
-1. Once the app is available on Google Play, install **SC Wrist Companion** on the watch.
+1. Install **SC Wrist Companion** on the watch from Google Play using the account you enrolled in the closed test.
 2. In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking**. Enable **Game Telemetry**, set **Local Services Access** to **Local Only** and leave **Game Telemetry Actions** off.
 3. Copy the **Game Telemetry Passphrase**. In the Windows companion, open **Settings**, paste the passphrase, select **Save** and then **Start Bridge**. The bridge connects the game to your watch.
 4. Select **Pair Watch** on the PC. On the watch, tap **Pair with PC → Find PC**, select your computer and enter the six-digit code within three minutes.
@@ -113,5 +131,3 @@ The companion uses read-only access to game telemetry and sends it directly to t
 ### Support
 
 [Report an issue](https://github.com/Tzune85/sc-wrist-companion-download/issues) with your watch model, both app versions, game build and steps to reproduce the problem. Reports are public. Hide passphrases, pairing codes and personal information in screenshots.
-
-SC Wrist Companion is an independent project with no affiliation with Cloud Imperium Games or Roberts Space Industries.
